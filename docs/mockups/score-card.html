@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup DönerCrime Score Card</title>
+    <!-- Colours come only from the design tokens of the app -->
+    <link rel="stylesheet" href="../../frontend/src/styles/tokens.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px 16px 64px;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 18px;
+      }
+      h1, h2, h3, .display { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; margin: 0; }
+      .page { max-width: 1180px; margin: 0 auto; }
+      .intro { max-width: 760px; margin-bottom: 32px; color: var(--color-text-muted); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px 28px; align-items: start; }
+      .variant h2 { font-size: 22px; margin-bottom: 4px; }
+      .variant .note { color: var(--color-text-muted); font-size: 15px; margin: 0 0 14px; min-height: 66px; }
+      .phone { width: 100%; max-width: 400px; border: 2px solid var(--color-border-strong); border-radius: 20px; padding: 18px; background: var(--color-bg); }
+      .phone .bill { border: 2px solid var(--color-divider); border-radius: 16px; background: var(--color-surface); padding: 12px 14px; margin-bottom: 14px; font-size: 16px; }
+      .phone .bill b { display: block; margin-bottom: 6px; font-family: 'Space Grotesk', sans-serif; }
+      .row { display: flex; justify-content: space-between; gap: 8px; }
+
+      /* shared pieces */
+      .stamp {
+        display: inline-block; border: 3px solid var(--color-primary); color: var(--color-primary);
+        padding: 2px 12px; border-radius: 8px; font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-4deg);
+      }
+      .meter { display: flex; gap: 6px; margin: 12px 0 6px; }
+      .meter span { flex: 1; height: 14px; border: 2px solid var(--color-border-strong); border-radius: 8px; background: var(--color-bg); }
+      .meter span.on { background: var(--color-primary); }
+      .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-muted); }
+      .badge-note { font-size: 13px; color: var(--color-text-muted); }
+
+      /* A: wanted poster */
+      .poster { border: 4px double var(--color-border-strong); background: var(--color-surface); border-radius: 12px; padding: 18px 16px 20px; text-align: center; }
+      .poster .top { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.3em; font-size: 30px; color: var(--color-primary); }
+      .poster .sub { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 10px; }
+      .poster .score { font-size: 84px; line-height: 1; font-weight: 700; margin: 4px 0; }
+      .poster .level { font-size: 26px; font-weight: 700; margin: 6px 0 10px; }
+      .poster .reward { border-top: 2px dashed var(--color-border-strong); padding-top: 10px; margin-top: 12px; font-size: 15px; }
+
+      /* B: police file */
+      .file { border: 2px solid var(--color-border-strong); border-radius: 14px; background: var(--color-bg); overflow: hidden; }
+      .file .head { background: var(--color-text); color: var(--color-bg); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+      .file .body { padding: 12px 14px; }
+      .file table { width: 100%; border-collapse: collapse; font-size: 16px; }
+      .file td { padding: 6px 0; border-bottom: 1px solid var(--color-divider); }
+      .file td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+      .file .sum { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; }
+      .file .verdict { padding: 10px 14px 14px; text-align: right; }
+
+      /* C: ID card */
+      .id { border: 2px solid var(--color-border-strong); border-radius: 16px; background: var(--color-surface); padding: 14px; }
+      .id .line { display: flex; gap: 14px; align-items: center; }
+      .id .photo { width: 78px; height: 78px; flex: none; border: 2px solid var(--color-border-strong); border-radius: 12px; background: var(--color-bg); display: grid; place-items: center; font-size: 40px; }
+      .id .name { font-size: 15px; color: var(--color-text-muted); }
+      .id .big { font-size: 24px; font-weight: 700; line-height: 1.15; }
+      .id .points { font-size: 44px; font-weight: 700; line-height: 1; }
+      .id .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 14px; margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--color-border-strong); }
+      .id .facts b { display: block; font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+      .scale-section { margin-top: 56px; }
+      .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+      .level { border: 2px solid var(--color-divider); background: var(--color-surface); border-radius: 14px; padding: 12px; }
+      .level b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+      .level span { font-size: 14px; color: var(--color-text-muted); }
+      .rules { margin-top: 40px; color: var(--color-text-muted); font-size: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1 style="font-size: 34px">Mockup: DönerCrime Score Card</h1>
+      <p class="intro">
+        Die Card erscheint auf der Bestätigungsseite unter der Rechnung, als Überraschung am Ende. Sie ist ein Gag und kein
+        ernstes Urteil. Drei Entwürfe, je mit einer anderen Stufe gezeigt. Der Text trägt immer die Information (Zahl und
+        Stufenname), die Farbe ist nur Beiwerk.
+      </p>
+
+      <div class="grid">
+        <!-- A -->
+        <section class="variant">
+          <h2>A. Fahndungsplakat</h2>
+          <p class="note">Laut und witzig. Große Zahl, Stufe als Titel, Stempel. Am besten für Stufen mit viel Drama.</p>
+          <div class="phone">
+            <div class="bill"><b>Deine Rechnung</b><div class="row"><span>Döner Klassik ohne Fleisch</span><span>7,00 €</span></div></div>
+            <div class="poster" role="group" aria-label="DönerCrime Score">
+              <div class="top">GESUCHT</div>
+              <div class="sub">Wegen Döner mit Vorsatz</div>
+              <div class="score display">17</div>
+              <div>DönerCrime-Punkte</div>
+              <div class="level display">Döner-Pate</div>
+              <span class="stamp">Schuldig</span>
+              <div class="reward">Belohnung: ein Ayran aufs Haus<br /><span class="badge-note">(nur ein Scherz, wir zahlen nichts)</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B -->
+        <section class="variant">
+          <h2>B. Polizeiakte mit Vergehen</h2>
+          <p class="note">Zeigt, woher die Punkte kommen. Braucht vom Server eine Liste der Vergehen je Bestellung.</p>
+          <div class="phone">
+            <div class="bill"><b>Deine Rechnung</b><div class="row"><span>Döner Spezial</span><span>9,50 €</span></div></div>
+            <div class="file" role="group" aria-label="DönerCrime Akte">
+              <div class="head"><span>Akte DönerCrime</span><span>A-27</span></div>
+              <div class="body">
+                <table>
+                  <tbody>
+                    <tr><td>Ketchup im Döner</td><td>+3</td></tr>
+                    <tr><td>Ananas als Beilage</td><td>+3</td></tr>
+                    <tr><td>Ohne Sauce</td><td>+3</td></tr>
+                  </tbody>
+                </table>
+                <div class="sum"><span>Gesamt</span><span>9 Punkte</span></div>
+                <div class="meter" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+                <div class="scale"><span>Unbescholten</span><span>Döner-Pate</span></div>
+              </div>
+              <div class="verdict"><span class="stamp">Schwerverbrecher</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C -->
+        <section class="variant">
+          <h2>C. Ausweis</h2>
+          <p class="note">Ruhig und kompakt, wie ein Verbrecher-Ausweis. Passt gut, wenn die Rechnung selbst viel Platz braucht.</p>
+          <div class="phone">
+            <div class="bill"><b>Deine Rechnung</b><div class="row"><span>Döner Klassik</span><span>8,50 €</span></div></div>
+            <div class="id" role="group" aria-label="DönerCrime Ausweis">
+              <div class="line">
+                <div class="photo" aria-hidden="true">🕵</div>
+                <div>
+                  <div class="name">DönerCrime-Ausweis</div>
+                  <div class="big display">Unbescholten</div>
+                  <div class="points display">0 <span style="font-size: 18px">Punkte</span></div>
+                </div>
+              </div>
+              <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="scale"><span>Unbescholten</span><span>Döner-Pate</span></div>
+              <div class="facts">
+                <div><b>Abholnummer</b>A-27</div>
+                <div><b>Vorstrafen</b>keine</div>
+                <div><b>Bemerkung</b>Brav, fast langweilig</div>
+                <div><b>Status</b><span class="stamp" style="transform: none; font-size: 13px; padding: 0 8px">Freispruch</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="scale-section">
+        <h2 style="font-size: 24px">Die fünf Stufen und ihre Sprüche</h2>
+        <div class="levels">
+          <div class="level"><b>Unbescholten</b><span>0 Punkte. „Brav, fast langweilig.“</span></div>
+          <div class="level"><b>Verdächtig</b><span>1 bis 3. „Da war doch was mit den Zwiebeln.“</span></div>
+          <div class="level"><b>Kleinkrimineller</b><span>4 bis 7. „Ketchup auf Döner, das merken wir uns.“</span></div>
+          <div class="level"><b>Schwerverbrecher</b><span>8 bis 12. „Der Dönerspieß schaut dich vorwurfsvoll an.“</span></div>
+          <div class="level"><b>Döner-Pate</b><span>ab 13. „Mit dir verhandelt kein Imbiss mehr.“</span></div>
+        </div>
+        <p class="rules">
+          Entscheidung für den Bau: Zeigt die App A, B oder C, oder eine Mischung (zum Beispiel C als Standard und die
+          Vergehen aus B als aufklappbare Liste)? Die Stufen und Punkte bleiben wie bisher, nur die Darstellung ändert sich.
+        </p>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# Machine readable API description. A browser UI is not installed, it would need Twig.
+app.swagger:
+    path: /api/doc.json
+    methods: GET
+    defaults: { _controller: nelmio_api_doc.controller.swagger }

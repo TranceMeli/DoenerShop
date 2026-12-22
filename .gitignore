@@ -1,0 +1,33 @@
+# Environment and secrets
+.env.local
+.env.*.local
+*.pem
+
+# Runtime files
+backend/var/
+backend/vendor/
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+backend/.phpunit.cache/
+backend/.php-cs-fixer.cache
+*.sqlite
+*.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+test-report/
+
+# Editors and OS
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Secrets, logs and local coverage
+*.key
+*.log
+coverage/

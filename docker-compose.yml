@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./backend:/app
+    environment:
+      APP_ENV: dev
+      MERCURE_URL: http://mercure/.well-known/mercure
+    depends_on:
+      - mercure
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5273:5273"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  mercure:
+    image: dunglas/mercure
+    ports:
+      - "3000:80"
+    environment:
+      SERVER_NAME: ":80"
+      MERCURE_PUBLISHER_JWT_KEY: "change-me-in-env-local"
+      MERCURE_SUBSCRIBER_JWT_KEY: "change-me-in-env-local"
+      MERCURE_EXTRA_DIRECTIVES: |
+        anonymous
+        cors_origins http://localhost:5273

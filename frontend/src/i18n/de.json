@@ -1,0 +1,263 @@
+{
+  "app": {
+    "title": "DönerCrime",
+    "welcome": "Willkommen"
+  },
+  "start": {
+    "tagline": "Dein Döner, deine Regeln.",
+    "cta": "Bestellung starten"
+  },
+  "menu": {
+    "title": "Was darf es sein?",
+    "presets": "Unsere Klassiker",
+    "custom": "Selbst zusammenstellen",
+    "drinks": "Getränke",
+    "addToCart": "In den Warenkorb",
+    "customize": "Anpassen",
+    "bestseller": "Bestseller",
+    "soldOut": "Ausverkauft",
+    "toReview": "Warenkorb",
+    "loading": "Menü wird geladen",
+    "error": "Das Menü konnte nicht geladen werden.",
+    "retry": "Erneut versuchen"
+  },
+  "configure": {
+    "step": "Schritt {current} von {total}",
+    "required": "Pflicht",
+    "optional": "Optional",
+    "single": "eine Auswahl",
+    "multi": "Mehrfachauswahl möglich",
+    "none": "Ohne",
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "next": "Weiter",
+    "addToCart": "In den Warenkorb",
+    "summary": "Zusammenfassung deines Döners"
+  },
+  "review": {
+    "title": "Deine Bestellung",
+    "empty": "Dein Warenkorb ist leer.",
+    "customName": "Eigener Döner",
+    "total": "Gesamt",
+    "remove": "Entfernen",
+    "clear": "Alles entfernen",
+    "back": "Weiter auswählen",
+    "toCheckout": "Weiter zur Bezahlung",
+    "again": "Nochmal"
+  },
+  "a11y": {
+    "title": "Bedienhilfen",
+    "language": "Sprache",
+    "largeText": "Große Schrift",
+    "lowMode": "Tiefer bedienen",
+    "highContrast": "Hoher Kontrast",
+    "readAloud": "Vorlesen"
+  },
+  "diet": {
+    "MEAT": "Mit Fleisch",
+    "VEGETARIAN": "Vegetarisch",
+    "VEGAN": "Vegan"
+  },
+  "crime": {
+    "score": "DönerCrime-Score",
+    "level": {
+      "INNOCENT": "Unbescholten",
+      "SUSPICIOUS": "Verdächtig",
+      "PETTY_CRIMINAL": "Kleinkrimineller",
+      "FELON": "Schwerverbrecher",
+      "GODFATHER": "Döner-Pate"
+    },
+    "card": {
+      "label": "DönerCrime Score Card",
+      "wanted": "GESUCHT",
+      "closed": "AKTE GESCHLOSSEN",
+      "reason": "Wegen Döner mit Vorsatz",
+      "points": "DönerCrime-Punkte",
+      "offenses": "Vergehen",
+      "none": "Keine Vergehen. Ein ganz normaler Döner.",
+      "step": "Stufe {n} von 5",
+      "guilty": "Schuldig",
+      "acquitted": "Freispruch",
+      "disclaimer": "Nur ein Scherz, ohne Folgen. Guten Appetit.",
+      "noCharge": "Ohne Anklage"
+    },
+    "joke": {
+      "INNOCENT": "Brav, fast langweilig.",
+      "SUSPICIOUS": "Da war doch was mit den Zwiebeln.",
+      "PETTY_CRIMINAL": "Ketchup auf Döner, das merken wir uns.",
+      "FELON": "Der Dönerspieß schaut dich vorwurfsvoll an.",
+      "GODFATHER": "Mit dir verhandelt kein Imbiss mehr."
+    },
+    "offense": {
+      "omitted": "Ohne {name}",
+      "added": "Mit {name}",
+      "empty": "Ohne {name}"
+    }
+  },
+  "checkout": {
+    "title": "Bezahlen",
+    "back": "Zurück zur Übersicht",
+    "service": "Hier essen oder mitnehmen?",
+    "serviceType": {
+      "DINE_IN": "Hier essen",
+      "TAKEAWAY": "Mitnehmen"
+    },
+    "method": "Wie möchtest du zahlen?",
+    "methodType": {
+      "CARD": "Karte",
+      "CASH": "Bar an der Kasse"
+    },
+    "testMode": "Testmodus. Es wird kein Geld bewegt und es werden keine Kartendaten eingegeben.",
+    "payCard": "Mit Testkarte zahlen",
+    "payDecline": "Ablehnung testen",
+    "cashHint": "Du zahlst bar, wenn du deine Bestellung abholst.",
+    "placeOrder": "Bestellung abschicken",
+    "error": {
+      "payment_declined": "Die Zahlung wurde abgelehnt. Bitte versuche es erneut oder zahle bar.",
+      "invalid": "Die Bestellung konnte nicht angenommen werden. Bitte prüfe deinen Warenkorb.",
+      "network": "Keine Verbindung zum Server. Bitte versuche es erneut."
+    }
+  },
+  "confirmation": {
+    "title": "Danke für deine Bestellung",
+    "yourNumber": "Deine Abholnummer",
+    "paid": "Bezahlt",
+    "payAtCounter": "Bitte an der Kasse bezahlen",
+    "watchScreen": "Wir rufen deine Nummer auf, sobald dein Döner fertig ist.",
+    "newOrder": "Neue Bestellung",
+    "progressTitle": "Stand deiner Bestellung",
+    "progress": {
+      "received": "Bestellung eingegangen",
+      "preparing": "Wird zubereitet",
+      "ready": "Fertig zur Abholung"
+    },
+    "progressStatus": {
+      "preparing": "Wir haben deine Bestellung, dein Döner wird zubereitet.",
+      "ready": "Dein Döner ist fertig. Bitte abholen.",
+      "done": "Danke und guten Appetit."
+    },
+    "billTitle": "Deine Rechnung"
+  },
+  "login": {
+    "title": "Anmeldung Personal",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "error": {
+      "invalid": "E-Mail oder Passwort ist falsch.",
+      "failed": "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut."
+    }
+  },
+  "kitchen": {
+    "title": "Küche",
+    "logout": "Abmelden",
+    "error": "Die Bestellungen konnten nicht aktualisiert werden.",
+    "undo": "Zurück",
+    "cancel": "Stornieren",
+    "payAtCounter": "Noch nicht bezahlt",
+    "status": {
+      "NEW": "Neu",
+      "IN_PROGRESS": "In Arbeit",
+      "READY": "Fertig",
+      "HANDED_OUT": "Ausgegeben"
+    },
+    "action": {
+      "NEW": "Starten",
+      "IN_PROGRESS": "Fertig melden",
+      "READY": "Ausgeben"
+    },
+    "service": {
+      "DINE_IN": "Hier essen",
+      "TAKEAWAY": "Mitnehmen"
+    }
+  },
+  "display": {
+    "preparing": "In Zubereitung",
+    "ready": "Bitte abholen",
+    "offline": "Keine Verbindung zum Server. Die Anzeige wird weiter versucht."
+  },
+  "admin": {
+    "title": "Verwaltung",
+    "error": "Die Änderung konnte nicht gespeichert werden. Die Werte wurden neu geladen.",
+    "emptyCrimePoints": "Punkte, wenn die Kategorie leer bleibt",
+    "priceFromIngredients": "Summe der Zutaten",
+    "tab": {
+      "ingredients": "Zutaten",
+      "products": "Gerichte und Getränke",
+      "stats": "Statistik"
+    },
+    "col": {
+      "name": "Name",
+      "price": "Preis in Euro",
+      "points": "Crime-Punkte",
+      "classic": "Klassisch",
+      "soldOut": "Ausverkauft",
+      "active": "Aktiv",
+      "bestseller": "Bestseller",
+      "image": "Bild",
+      "diet": "Ernährung",
+      "actions": "Aktionen"
+    },
+    "stats": {
+      "orders": "Bestellungen nach Status",
+      "revenue": "Umsatz (bezahlt)",
+      "maxCrime": "Höchster DönerCrime-Score",
+      "top": "Meistverkauft"
+    },
+    "add": "Zutat hinzufügen",
+    "delete": "Löschen",
+    "confirmDelete": "Wirklich löschen?",
+    "form": {
+      "chooseDiet": "Bitte wählen",
+      "allergens": "Allergene",
+      "allergenHint": "Ohne Angabe gilt die Zutat als allergenfrei. Bitte sorgfältig prüfen.",
+      "save": "Speichern",
+      "cancel": "Abbrechen"
+    },
+    "image": {
+      "none": "Kein Bild",
+      "choose": "Bild wählen",
+      "replace": "Bild ersetzen",
+      "remove": "Bild entfernen"
+    },
+    "conflict": {
+      "used_by_preset": "Diese Zutat steckt in einem Gericht und kann nicht gelöscht werden. Nimm sie zuerst aus dem Gericht oder setze sie auf inaktiv.",
+      "last_in_required_category": "Das ist die letzte Zutat einer Pflichtkategorie und kann nicht gelöscht werden."
+    },
+    "upload": {
+      "image_too_large": "Das Bild ist größer als 1 MB.",
+      "image_type_not_allowed": "Nur PNG, JPEG und WebP sind erlaubt.",
+      "image_missing": "Es wurde keine Datei übertragen.",
+      "invalid": "Das Bild wurde abgelehnt."
+    },
+    "allergens": "Allergene"
+  },
+  "idle": {
+    "title": "Bist du noch da?",
+    "text": "In {seconds} Sekunden wird die Bestellung zurückgesetzt.",
+    "continue": "Weitermachen",
+    "restart": "Neu beginnen"
+  },
+  "allergen": {
+    "GLUTEN": "Gluten",
+    "CRUSTACEANS": "Krebstiere",
+    "EGGS": "Eier",
+    "FISH": "Fisch",
+    "PEANUTS": "Erdnüsse",
+    "SOY": "Soja",
+    "MILK": "Milch",
+    "NUTS": "Schalenfrüchte",
+    "CELERY": "Sellerie",
+    "MUSTARD": "Senf",
+    "SESAME": "Sesam",
+    "SULPHITES": "Sulfite",
+    "LUPIN": "Lupine",
+    "MOLLUSCS": "Weichtiere",
+    "label": "Allergene"
+  },
+  "nav": {
+    "label": "Navigation",
+    "back": "Zurück",
+    "home": "Startseite"
+  }
+}

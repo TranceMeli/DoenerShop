@@ -1,0 +1,47 @@
+/*
+ * Palette "Doener": Joghurtweiss, Fladenbrot, Sesam, Kohle, Grillbraun, Glutrot, Salatgruen.
+ * These are the only places with colour values. White text is only used on Glutrot,
+ * Grillbraun, Chili and Kohle, where the contrast is high enough (see tests/unit/contrast.spec.ts).
+ */
+:root {
+  --color-bg: #fff9f0;
+  --color-surface: #f2d3a0;
+  --color-primary: #c8321e;
+  --color-success: #366b1f;
+  --color-text: #2b1b12;
+  --color-text-muted: #6b3a1e;
+  --color-border-strong: #6b3a1e;
+  --color-divider: #e9dfcf;
+  --color-selected-bg: #e7f1dc;
+  --color-on-primary: #ffffff;
+  /* Fill of a switched on toggle, white text on Grillbraun */
+  --color-pressed: #6b3a1e;
+  /* Salatgruen itself only reaches 3.2:1 on the background, so it is used as a fill behind dark text */
+  --color-fresh: #5e9c3c;
+}
+
+.kitchen-theme {
+  --kitchen-bg: #2b1b12;
+  --kitchen-surface: #3a2619;
+  --kitchen-border: #4f3524;
+  --kitchen-new: #ff8a5b;
+  --kitchen-progress: #f2b531;
+  --kitchen-ready: #7bc47f;
+  --kitchen-muted: #c2b3a2;
+}
+
+/* Strong contrast set, switched on by the "Hoher Kontrast" toggle */
+html.high-contrast {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-primary: #8a1100;
+  --color-success: #0b4f10;
+  --color-text: #000000;
+  --color-text-muted: #1a1a1a;
+  --color-border-strong: #000000;
+  --color-divider: #000000;
+  --color-selected-bg: #d9f2d9;
+  --color-on-primary: #ffffff;
+  --color-pressed: #000000;
+  --color-fresh: #d9f2d9;
+}

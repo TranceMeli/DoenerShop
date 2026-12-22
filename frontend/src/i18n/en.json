@@ -1,0 +1,263 @@
+{
+  "app": {
+    "title": "DönerCrime",
+    "welcome": "Welcome"
+  },
+  "start": {
+    "tagline": "Your doner, your rules.",
+    "cta": "Start order"
+  },
+  "menu": {
+    "title": "What can we get you?",
+    "presets": "Our classics",
+    "custom": "Build your own",
+    "drinks": "Drinks",
+    "addToCart": "Add to cart",
+    "customize": "Customize",
+    "bestseller": "Bestseller",
+    "soldOut": "Sold out",
+    "toReview": "Cart",
+    "loading": "Loading menu",
+    "error": "The menu could not be loaded.",
+    "retry": "Try again"
+  },
+  "configure": {
+    "step": "Step {current} of {total}",
+    "required": "Required",
+    "optional": "Optional",
+    "single": "choose one",
+    "multi": "multiple choices allowed",
+    "none": "None",
+    "back": "Back",
+    "cancel": "Cancel",
+    "next": "Next",
+    "addToCart": "Add to cart",
+    "summary": "Summary of your doner"
+  },
+  "review": {
+    "title": "Your order",
+    "empty": "Your cart is empty.",
+    "customName": "Custom doner",
+    "total": "Total",
+    "remove": "Remove",
+    "clear": "Remove all",
+    "back": "Keep choosing",
+    "toCheckout": "Continue to payment",
+    "again": "Once more"
+  },
+  "a11y": {
+    "title": "Accessibility options",
+    "language": "Language",
+    "largeText": "Large text",
+    "lowMode": "Lower controls",
+    "highContrast": "High contrast",
+    "readAloud": "Read aloud"
+  },
+  "diet": {
+    "MEAT": "Contains meat",
+    "VEGETARIAN": "Vegetarian",
+    "VEGAN": "Vegan"
+  },
+  "crime": {
+    "score": "DönerCrime score",
+    "level": {
+      "INNOCENT": "Innocent",
+      "SUSPICIOUS": "Suspicious",
+      "PETTY_CRIMINAL": "Petty criminal",
+      "FELON": "Felon",
+      "GODFATHER": "Doner godfather"
+    },
+    "card": {
+      "label": "DönerCrime score card",
+      "wanted": "WANTED",
+      "closed": "CASE CLOSED",
+      "reason": "For doener with intent",
+      "points": "DönerCrime points",
+      "offenses": "Offenses",
+      "none": "No offenses. A perfectly normal doener.",
+      "step": "Level {n} of 5",
+      "guilty": "Guilty",
+      "acquitted": "Acquitted",
+      "disclaimer": "Just a joke, without consequences. Enjoy your meal.",
+      "noCharge": "No charge"
+    },
+    "joke": {
+      "INNOCENT": "Well behaved, almost boring.",
+      "SUSPICIOUS": "Something was up with the onions.",
+      "PETTY_CRIMINAL": "Ketchup on a doener, we will remember that.",
+      "FELON": "The doener spit looks at you reproachfully.",
+      "GODFATHER": "No snack bar negotiates with you any more."
+    },
+    "offense": {
+      "omitted": "No {name}",
+      "added": "With {name}",
+      "empty": "No {name}"
+    }
+  },
+  "checkout": {
+    "title": "Payment",
+    "back": "Back to overview",
+    "service": "Eat here or take away?",
+    "serviceType": {
+      "DINE_IN": "Eat here",
+      "TAKEAWAY": "Take away"
+    },
+    "method": "How would you like to pay?",
+    "methodType": {
+      "CARD": "Card",
+      "CASH": "Cash at the counter"
+    },
+    "testMode": "Test mode. No money is moved and no card data is entered.",
+    "payCard": "Pay with test card",
+    "payDecline": "Test a declined payment",
+    "cashHint": "You pay in cash when you pick up your order.",
+    "placeOrder": "Place order",
+    "error": {
+      "payment_declined": "The payment was declined. Please try again or pay in cash.",
+      "invalid": "The order could not be accepted. Please check your cart.",
+      "network": "No connection to the server. Please try again."
+    }
+  },
+  "confirmation": {
+    "title": "Thanks for your order",
+    "yourNumber": "Your pickup number",
+    "paid": "Paid",
+    "payAtCounter": "Please pay at the counter",
+    "watchScreen": "We call your number as soon as your doner is ready.",
+    "newOrder": "New order",
+    "progressTitle": "Status of your order",
+    "progress": {
+      "received": "Order received",
+      "preparing": "Being prepared",
+      "ready": "Ready for pickup"
+    },
+    "progressStatus": {
+      "preparing": "We have your order and your doener is being prepared.",
+      "ready": "Your doener is ready. Please pick it up.",
+      "done": "Thank you and enjoy your meal."
+    },
+    "billTitle": "Your bill"
+  },
+  "login": {
+    "title": "Staff login",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Log in",
+    "error": {
+      "invalid": "Email or password is wrong.",
+      "failed": "Login failed. Please try again."
+    }
+  },
+  "kitchen": {
+    "title": "Kitchen",
+    "logout": "Log out",
+    "error": "The orders could not be refreshed.",
+    "undo": "Back",
+    "cancel": "Cancel order",
+    "payAtCounter": "Not paid yet",
+    "status": {
+      "NEW": "New",
+      "IN_PROGRESS": "In progress",
+      "READY": "Ready",
+      "HANDED_OUT": "Handed out"
+    },
+    "action": {
+      "NEW": "Start",
+      "IN_PROGRESS": "Mark ready",
+      "READY": "Hand out"
+    },
+    "service": {
+      "DINE_IN": "Eat here",
+      "TAKEAWAY": "Take away"
+    }
+  },
+  "display": {
+    "preparing": "Being prepared",
+    "ready": "Ready for pickup",
+    "offline": "No connection to the server. The display keeps trying."
+  },
+  "admin": {
+    "title": "Administration",
+    "error": "The change could not be saved. The values were reloaded.",
+    "emptyCrimePoints": "Points when the category stays empty",
+    "priceFromIngredients": "Sum of ingredients",
+    "tab": {
+      "ingredients": "Ingredients",
+      "products": "Doeners and drinks",
+      "stats": "Statistics"
+    },
+    "col": {
+      "name": "Name",
+      "price": "Price in euro",
+      "points": "Crime points",
+      "classic": "Classic",
+      "soldOut": "Sold out",
+      "active": "Active",
+      "bestseller": "Bestseller",
+      "image": "Image",
+      "diet": "Diet",
+      "actions": "Actions"
+    },
+    "stats": {
+      "orders": "Orders by status",
+      "revenue": "Revenue (paid)",
+      "maxCrime": "Highest DönerCrime score",
+      "top": "Best sellers"
+    },
+    "add": "Add ingredient",
+    "delete": "Delete",
+    "confirmDelete": "Really delete?",
+    "form": {
+      "chooseDiet": "Please choose",
+      "allergens": "Allergens",
+      "allergenHint": "Without a selection the ingredient counts as allergen free. Please check carefully.",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "image": {
+      "none": "No image",
+      "choose": "Choose image",
+      "replace": "Replace image",
+      "remove": "Remove image"
+    },
+    "conflict": {
+      "used_by_preset": "This ingredient is part of a doener and cannot be deleted. Remove it from the doener first or set it to inactive.",
+      "last_in_required_category": "This is the last ingredient of a required category and cannot be deleted."
+    },
+    "upload": {
+      "image_too_large": "The image is larger than 1 MB.",
+      "image_type_not_allowed": "Only PNG, JPEG and WebP are allowed.",
+      "image_missing": "No file was sent.",
+      "invalid": "The image was rejected."
+    },
+    "allergens": "Allergens"
+  },
+  "idle": {
+    "title": "Are you still there?",
+    "text": "The order will be reset in {seconds} seconds.",
+    "continue": "Continue",
+    "restart": "Start over"
+  },
+  "allergen": {
+    "GLUTEN": "Gluten",
+    "CRUSTACEANS": "Crustaceans",
+    "EGGS": "Eggs",
+    "FISH": "Fish",
+    "PEANUTS": "Peanuts",
+    "SOY": "Soy",
+    "MILK": "Milk",
+    "NUTS": "Tree nuts",
+    "CELERY": "Celery",
+    "MUSTARD": "Mustard",
+    "SESAME": "Sesame",
+    "SULPHITES": "Sulphites",
+    "LUPIN": "Lupin",
+    "MOLLUSCS": "Molluscs",
+    "label": "Allergens"
+  },
+  "nav": {
+    "label": "Navigation",
+    "back": "Back",
+    "home": "Home"
+  }
+}

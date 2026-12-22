@@ -1,0 +1,42 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    # An admin may do everything a kitchen user may do.
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_KITCHEN
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: app_user_provider
+            entry_point: App\Security\ApiAuthenticationHandler
+            access_denied_handler: App\Security\ApiAccessDeniedHandler
+            access_token:
+                token_handler: App\Security\JwtAccessTokenHandler
+                failure_handler: App\Security\ApiAuthenticationHandler
+
+    # Only the first matching rule applies. Everything not listed here is public:
+    # menu, health, placing an order, login and the pickup display.
+    access_control:
+        - { path: ^/api/kitchen, roles: ROLE_KITCHEN }
+        - { path: ^/api/admin, roles: ROLE_ADMIN }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

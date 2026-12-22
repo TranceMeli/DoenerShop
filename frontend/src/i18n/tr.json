@@ -1,0 +1,263 @@
+{
+  "app": {
+    "title": "DönerCrime",
+    "welcome": "Hoş geldiniz"
+  },
+  "start": {
+    "tagline": "Senin dönerin, senin kuralların.",
+    "cta": "Siparişe başla"
+  },
+  "menu": {
+    "title": "Ne istersin?",
+    "presets": "Klasiklerimiz",
+    "custom": "Kendin hazırla",
+    "drinks": "İçecekler",
+    "addToCart": "Sepete ekle",
+    "customize": "Değiştir",
+    "bestseller": "Çok satan",
+    "soldOut": "Tükendi",
+    "toReview": "Sepet",
+    "loading": "Menü yükleniyor",
+    "error": "Menü yüklenemedi.",
+    "retry": "Tekrar dene"
+  },
+  "configure": {
+    "step": "Adım {current} / {total}",
+    "required": "Zorunlu",
+    "optional": "İsteğe bağlı",
+    "single": "tek seçim",
+    "multi": "birden fazla seçilebilir",
+    "none": "Olmasın",
+    "back": "Geri",
+    "cancel": "İptal",
+    "next": "İleri",
+    "addToCart": "Sepete ekle",
+    "summary": "Dönerinin özeti"
+  },
+  "review": {
+    "title": "Siparişin",
+    "empty": "Sepetin boş.",
+    "customName": "Kendi dönerin",
+    "total": "Toplam",
+    "remove": "Kaldır",
+    "clear": "Hepsini kaldır",
+    "back": "Seçmeye devam et",
+    "toCheckout": "Ödemeye geç",
+    "again": "Bir tane daha"
+  },
+  "a11y": {
+    "title": "Erişilebilirlik seçenekleri",
+    "language": "Dil",
+    "largeText": "Büyük yazı",
+    "lowMode": "Aşağıda kullan",
+    "highContrast": "Yüksek kontrast",
+    "readAloud": "Sesli oku"
+  },
+  "diet": {
+    "MEAT": "Et içerir",
+    "VEGETARIAN": "Vejetaryen",
+    "VEGAN": "Vegan"
+  },
+  "crime": {
+    "score": "DönerCrime puanı",
+    "level": {
+      "INNOCENT": "Suçsuz",
+      "SUSPICIOUS": "Şüpheli",
+      "PETTY_CRIMINAL": "Ufak suçlu",
+      "FELON": "Ağır suçlu",
+      "GODFATHER": "Döner babası"
+    },
+    "card": {
+      "label": "DönerCrime puan kartı",
+      "wanted": "ARANIYOR",
+      "closed": "DOSYA KAPANDI",
+      "reason": "Kasıtlı döner nedeniyle",
+      "points": "DönerCrime puanı",
+      "offenses": "Suçlar",
+      "none": "Suç yok. Gayet normal bir döner.",
+      "step": "Seviye {n} / 5",
+      "guilty": "Suçlu",
+      "acquitted": "Beraat",
+      "disclaimer": "Sadece bir şaka, sonuçsuz. Afiyet olsun.",
+      "noCharge": "Suçlama yok"
+    },
+    "joke": {
+      "INNOCENT": "Uslu, neredeyse sıkıcı.",
+      "SUSPICIOUS": "Soğanlarla ilgili bir şey vardı.",
+      "PETTY_CRIMINAL": "Dönere ketçap, bunu unutmayız.",
+      "FELON": "Döner şişi sana sitemle bakıyor.",
+      "GODFATHER": "Seninle hiçbir büfe pazarlık yapmaz."
+    },
+    "offense": {
+      "omitted": "{name} yok",
+      "added": "{name} ile",
+      "empty": "{name} yok"
+    }
+  },
+  "checkout": {
+    "title": "Ödeme",
+    "back": "Özete dön",
+    "service": "Burada mı yiyeceksin, paket mi?",
+    "serviceType": {
+      "DINE_IN": "Burada yerim",
+      "TAKEAWAY": "Paket"
+    },
+    "method": "Nasıl ödemek istersin?",
+    "methodType": {
+      "CARD": "Kart",
+      "CASH": "Kasada nakit"
+    },
+    "testMode": "Test modu. Para hareketi yok ve kart bilgisi girilmez.",
+    "payCard": "Test kartıyla öde",
+    "payDecline": "Reddedilen ödemeyi dene",
+    "cashHint": "Siparişini alırken nakit ödersin.",
+    "placeOrder": "Siparişi gönder",
+    "error": {
+      "payment_declined": "Ödeme reddedildi. Lütfen tekrar dene veya nakit öde.",
+      "invalid": "Sipariş kabul edilemedi. Lütfen sepetini kontrol et.",
+      "network": "Sunucuya bağlanılamadı. Lütfen tekrar dene."
+    }
+  },
+  "confirmation": {
+    "title": "Siparişin için teşekkürler",
+    "yourNumber": "Sipariş numaran",
+    "paid": "Ödendi",
+    "payAtCounter": "Lütfen kasada öde",
+    "watchScreen": "Dönerin hazır olunca numaranı çağıracağız.",
+    "newOrder": "Yeni sipariş",
+    "progressTitle": "Siparişinizin durumu",
+    "progress": {
+      "received": "Sipariş alındı",
+      "preparing": "Hazırlanıyor",
+      "ready": "Teslim almaya hazır"
+    },
+    "progressStatus": {
+      "preparing": "Siparişiniz bize ulaştı, döneriniz hazırlanıyor.",
+      "ready": "Döneriniz hazır. Lütfen teslim alın.",
+      "done": "Teşekkürler, afiyet olsun."
+    },
+    "billTitle": "Faturanız"
+  },
+  "login": {
+    "title": "Personel girişi",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "error": {
+      "invalid": "E-posta veya şifre yanlış.",
+      "failed": "Giriş başarısız. Lütfen tekrar dene."
+    }
+  },
+  "kitchen": {
+    "title": "Mutfak",
+    "logout": "Çıkış yap",
+    "error": "Siparişler güncellenemedi.",
+    "undo": "Geri al",
+    "cancel": "İptal et",
+    "payAtCounter": "Henüz ödenmedi",
+    "status": {
+      "NEW": "Yeni",
+      "IN_PROGRESS": "Hazırlanıyor",
+      "READY": "Hazır",
+      "HANDED_OUT": "Teslim edildi"
+    },
+    "action": {
+      "NEW": "Başla",
+      "IN_PROGRESS": "Hazır bildir",
+      "READY": "Teslim et"
+    },
+    "service": {
+      "DINE_IN": "Burada yerim",
+      "TAKEAWAY": "Paket"
+    }
+  },
+  "display": {
+    "preparing": "Hazırlanıyor",
+    "ready": "Teslim için hazır",
+    "offline": "Sunucuya bağlanılamadı. Ekran denemeye devam ediyor."
+  },
+  "admin": {
+    "title": "Yönetim",
+    "error": "Değişiklik kaydedilemedi. Değerler yeniden yüklendi.",
+    "emptyCrimePoints": "Kategori boş kalırsa puan",
+    "priceFromIngredients": "Malzemelerin toplamı",
+    "tab": {
+      "ingredients": "Malzemeler",
+      "products": "Dönerler ve içecekler",
+      "stats": "İstatistik"
+    },
+    "col": {
+      "name": "Ad",
+      "price": "Fiyat (euro)",
+      "points": "Suç puanı",
+      "classic": "Klasik",
+      "soldOut": "Tükendi",
+      "active": "Aktif",
+      "bestseller": "Çok satan",
+      "image": "Görsel",
+      "diet": "Beslenme",
+      "actions": "İşlemler"
+    },
+    "stats": {
+      "orders": "Duruma göre siparişler",
+      "revenue": "Ciro (ödenen)",
+      "maxCrime": "En yüksek DönerCrime puanı",
+      "top": "En çok satanlar"
+    },
+    "add": "Malzeme ekle",
+    "delete": "Sil",
+    "confirmDelete": "Gerçekten silinsin mi?",
+    "form": {
+      "chooseDiet": "Lütfen seçin",
+      "allergens": "Alerjenler",
+      "allergenHint": "Seçim yapılmazsa malzeme alerjensiz sayılır. Lütfen dikkatle kontrol edin.",
+      "save": "Kaydet",
+      "cancel": "İptal"
+    },
+    "image": {
+      "none": "Görsel yok",
+      "choose": "Görsel seç",
+      "replace": "Görseli değiştir",
+      "remove": "Görseli kaldır"
+    },
+    "conflict": {
+      "used_by_preset": "Bu malzeme bir dönerin içinde ve silinemez. Önce dönerden çıkarın veya pasif yapın.",
+      "last_in_required_category": "Bu, zorunlu bir kategorinin son malzemesidir ve silinemez."
+    },
+    "upload": {
+      "image_too_large": "Görsel 1 MB değerinden büyük.",
+      "image_type_not_allowed": "Yalnızca PNG, JPEG ve WebP kabul edilir.",
+      "image_missing": "Dosya gönderilmedi.",
+      "invalid": "Görsel reddedildi."
+    },
+    "allergens": "Alerjenler"
+  },
+  "idle": {
+    "title": "Hâlâ orada mısın?",
+    "text": "Sipariş {seconds} saniye içinde sıfırlanacak.",
+    "continue": "Devam et",
+    "restart": "Baştan başla"
+  },
+  "allergen": {
+    "GLUTEN": "Gluten",
+    "CRUSTACEANS": "Kabuklular",
+    "EGGS": "Yumurta",
+    "FISH": "Balık",
+    "PEANUTS": "Yer fıstığı",
+    "SOY": "Soya",
+    "MILK": "Süt",
+    "NUTS": "Sert kabuklu yemişler",
+    "CELERY": "Kereviz",
+    "MUSTARD": "Hardal",
+    "SESAME": "Susam",
+    "SULPHITES": "Sülfitler",
+    "LUPIN": "Acı bakla",
+    "MOLLUSCS": "Yumuşakçalar",
+    "label": "Alerjenler"
+  },
+  "nav": {
+    "label": "Gezinme",
+    "back": "Geri",
+    "home": "Ana sayfa"
+  }
+}
