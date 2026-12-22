@@ -197,7 +197,7 @@ Frontend: Vue 3, Pinia, Vue Router, vue-i18n, Tailwind CSS 4, Lucide icons (`luc
 * A Stripe test mode adapter. The `PaymentGateway` interface is ready, the fake gateway is used.
 * Creating and deleting drinks and doeners, and editing the allergens of drinks in the admin area.
 * Real product photos. Doeners and drinks show generated placeholders, single ingredients have no pictures.
-* Docker Compose and the GitHub Actions workflow are written but were never run.
+* Docker Compose is written but was never run. The GitHub Actions workflow runs the checks and tests on every push.
 * Allergen, diet and price data in the demo menu is a placeholder and must be checked by the operator.
 
 ## Help and support
