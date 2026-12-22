@@ -80,6 +80,12 @@ jobs:
         with:
           name: results-browser
           path: test-report/
+      # screenshots and traces of failed tests, open index.html after the download
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
 
   # Builds the dashboard from all three jobs, also when one of them failed.
   report:
@@ -107,7 +113,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: test-dashboard
-          path: test-report/*.html
+          path: |
+            test-report/*.html
+            test-report/test-dashboard.md
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

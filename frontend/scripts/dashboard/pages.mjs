@@ -17,7 +17,7 @@ const bar = (label, value, max, text, kind = '') =>
   }%"></i></span><b>${text}</b></div>`
 const tag = (status, text = status) => `<span class="tag ${status}">${text}</span>`
 const browserName = (key) => BROWSERS.find((b) => b.key === key)?.name ?? key
-const rateOf = (tests) => {
+export const rateOf = (tests) => {
   const run = tests.filter((t) => t.status !== 'skipped')
   if (!run.length) return null
   return Math.floor((run.filter((t) => t.status === 'passed').length / run.length) * 1000) / 10
@@ -26,13 +26,14 @@ const title = (test) =>
   `${test.browser ? `[${esc(browserName(test.browser))}] ` : ''}${esc(test.group)}: ${esc(test.name)}`
 const suiteName = (key) => SUITES.find((s) => s.key === key).name
 
-function release(data) {
+export function release(data) {
   const failed = data.tests.filter((t) => t.status === 'failed').length
   if (data.missing.length) {
     return ['bad', `✕ Release not recommended: no complete result from ${data.missing.join(', ')}`]
   }
   if (failed) return ['bad', `✕ Release not recommended: ${failed} test(s) failed`]
   const warnings = []
+  if (data.flaky.length) warnings.push(`${data.flaky.length} flaky test(s)`)
   if (data.coverage && data.coverage.total.statements < COVERAGE_TARGET) {
     warnings.push(`frontend coverage is below ${COVERAGE_TARGET} %`)
   }
@@ -44,7 +45,7 @@ function release(data) {
   return ['ok', '✓ All tests passed, no open warnings']
 }
 
-const audit = (result) => {
+export const audit = (result) => {
   if (!result) return 'not available'
   return result.total
     ? `${result.total} findings (${result.severe} high or critical)`
@@ -61,6 +62,21 @@ const resultRow = (name, tests, seconds) =>
   `<tr><td>${name}</td><td class="num">${tests.length}</td><td class="num">${tests.filter((t) => t.status === 'failed').length}</td><td class="num">${percent(rateOf(tests))}</td><td class="num">${seconds === null ? '' : duration(seconds)}</td><td>${rateCell(tests)}</td></tr>`
 const resultTable = (first, rows) =>
   table([first, 'Tests', 'Failed', 'Pass rate', 'Time', 'Status'], rows)
+
+// only known in CI
+function quickLinks(links) {
+  const items = [
+    ['Workflow run and artifacts', links.run],
+    ['Commit', links.commit],
+    ['Pull request', links.pullRequest],
+    ['Issues', links.issues],
+  ].filter(([, url]) => url)
+  if (!items.length) return ''
+  return card(
+    'Quick links',
+    `<p class="links">${items.map(([name, url]) => `<a href="${esc(url)}">${name}</a>`).join('')}</p>`,
+  )
+}
 
 // the start page stays readable even when a whole browser fails, the tests page has everything
 function failureList(failures) {
@@ -166,6 +182,13 @@ function dashboard(data) {
           ) + `<p class="hint">${scenarios} scenarios, each run in every browser.</p>`,
         ),
       ),
+      flaky.length
+        ? card(
+            'Flaky tests',
+            `<ul>${flaky.map((t) => `<li>${title(t)}</li>`).join('')}</ul><p class="hint">These tests failed and passed on the same code.</p>`,
+          )
+        : '',
+      quickLinks(data.info.links),
       '<h2 class="section">More detail</h2>',
       grid(
         card('Test results', donut(states, percent(rateOf(tests)), 'passed') + legend(states)),
@@ -212,9 +235,6 @@ function dashboard(data) {
           ) + '<p class="hint">Passing axe checks do not prove accessibility conformity.</p>',
         ),
       ),
-      flaky.length
-        ? card('Flaky tests', `<ul>${flaky.map((t) => `<li>${title(t)}</li>`).join('')}</ul>`)
-        : '',
     ].join('\n'),
   )
 }

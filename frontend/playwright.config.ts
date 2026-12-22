@@ -18,7 +18,13 @@ export default defineConfig({
   timeout: 30_000,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: 'http://localhost:5274' },
+  // a test that only passes on the second try is reported as flaky, not hidden
+  retries: 1,
+  use: {
+    baseURL: 'http://localhost:5274',
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+  },
   // the kiosk is a portrait screen, the phone project checks that narrow screens work as well
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: kiosk } },

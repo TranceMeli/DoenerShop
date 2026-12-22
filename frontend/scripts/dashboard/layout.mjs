@@ -67,6 +67,7 @@ h3 { margin: 12px 0 2px; font-size: 13px; }
 .status.ok { background: var(--color-selected-bg); border-color: var(--color-success); }
 .status.warn { background: var(--color-surface); border-color: var(--color-border-strong); }
 .status.bad { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; font-size: 14px; }
 .trend { margin: 0; font-size: 14px; }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }

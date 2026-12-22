@@ -34,8 +34,14 @@ const suites = [
   {
     key: 'browser',
     cwd: frontend,
-    command: 'npx playwright test --reporter=list,junit',
-    env: { PLAYWRIGHT_JUNIT_OUTPUT_FILE: file('browser.xml') },
+    command: 'npx playwright test --reporter=list,junit,json,html',
+    env: {
+      PLAYWRIGHT_JUNIT_OUTPUT_FILE: file('browser.xml'),
+      PLAYWRIGHT_JSON_OUTPUT_FILE: file('browser.json'),
+      // outside of test-report/, traces and screenshots are not published
+      PLAYWRIGHT_HTML_OUTPUT_DIR: join(root, 'playwright-report'),
+      PLAYWRIGHT_HTML_OPEN: 'never',
+    },
   },
 ]
 
@@ -50,6 +56,7 @@ let failed = false
 for (const suite of selected) {
   // old results must never count for this run
   rmSync(file(`${suite.key}.xml`), { force: true })
+  rmSync(file(`${suite.key}.json`), { force: true })
   rmSync(file(`meta-${suite.key}.json`), { force: true })
   if (suite.key === 'frontend') rmSync(join(out, 'coverage'), { recursive: true, force: true })
   console.log(`\n=== ${suite.key} ===`)

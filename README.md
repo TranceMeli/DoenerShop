@@ -151,7 +151,7 @@ cd frontend
 npm run test:report
 ```
 
-This runs the backend, frontend and browser tests and writes four pages to `test-report/` (git ignored). Open `test-report/index.html` in a browser.
+This runs the backend, frontend and browser tests and writes four pages and a short Markdown version, `test-dashboard.md`, to `test-report/` (git ignored). Open `test-report/index.html` in a browser.
 
 * **Dashboard:** release status, key figures, failures, testing pyramid, duration, trend, slowest tests, coverage and dependency audits
 * **Tests:** all tests with search and filters
@@ -164,6 +164,8 @@ This runs the backend, frontend and browser tests and writes four pages to `test
 
 The browser tests run in Chromium at the kiosk size and at a phone size. In CI they also run in Firefox and WebKit. To include those two locally, install them with `npx playwright install firefox webkit` in `frontend` and set the environment variable `CI` to `true`.
 
+A failed browser test is tried once more. If it passes then, it counts as flaky: it is listed separately and the release status turns yellow. Screenshots and traces of failed tests are in `playwright-report/index.html`.
+
 ### Pipeline
 
 The GitHub Actions workflow runs on every push and pull request. Three jobs run in parallel and a fourth one builds the dashboard from their results, also when a test failed.
@@ -173,10 +175,10 @@ The GitHub Actions workflow runs on every push and pull request. Three jobs run 
 | backend | code style, static analysis, PHPUnit |
 | frontend | lint, format check, Vitest with coverage, build |
 | e2e | Playwright and axe-core in Chromium, Firefox, WebKit and a phone size |
-| report | builds the dashboard and uploads it as the artifact `test-dashboard` |
+| report | builds the dashboard, shows the Markdown version on the summary page of the run and uploads everything as the artifact `test-dashboard` |
 | publish | puts the dashboard of `main` on GitHub Pages |
 
-Every push to `main` publishes the dashboard at https://trancemeli.github.io/DoenerShop/. The page is public and contains test names, durations, coverage and failure messages. It needs the source under **Settings, Pages** set to GitHub Actions. For other runs, download the artifact from the run page and open `index.html`.
+Every push to `main` publishes the dashboard at https://trancemeli.github.io/DoenerShop/. The page is public and contains test names, durations, coverage and failure messages. It needs the source under **Settings, Pages** set to GitHub Actions. For other runs, the summary page of the run shows the short version. The artifact `playwright-report` has the screenshots and traces of failed browser tests.
 
 ### What the tests cover
 
@@ -187,7 +189,7 @@ Every push to `main` publishes the dashboard at https://trancemeli.github.io/Doe
 | Unit, frontend | `frontend/tests/unit` | Stores, API client error handling, router guard, polling, components, contrast of the color tokens |
 | End to end | `frontend/tests/e2e` | Ordering flows, kitchen board, admin area, access rules in the browser, failures such as a lost connection, keyboard use, axe-core checks on the main screens |
 
-Not covered yet: other browsers than Chromium, load and performance tests, and a manual accessibility review with assistive technology. Passing axe-core checks do not prove accessibility conformity. Run `composer audit` and `npm audit` from time to time to check the dependencies.
+Not covered yet: real phones and Safari itself, load and performance tests, and a manual accessibility review with assistive technology. Passing axe-core checks do not prove accessibility conformity. Run `composer audit` and `npm audit` from time to time to check the dependencies.
 
 ## Project structure
 

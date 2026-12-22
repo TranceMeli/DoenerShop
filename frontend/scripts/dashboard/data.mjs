@@ -45,6 +45,47 @@ const attribute = (attributes, name) => {
   return match ? unescapeXml(match[1]) : ''
 }
 
+// path of the test file inside the repository, the reports of the suites name it differently
+function sourcePath(suite, file) {
+  if (suite === 'backend') return file.slice(Math.max(file.lastIndexOf('/backend/tests/') + 1, 0))
+  return suite === 'frontend' ? `frontend/${file}` : `frontend/tests/e2e/${file.split('/').pop()}`
+}
+
+// JUnit knows neither the line nor a passed retry of a browser test, the JSON report has both
+function addBrowserDetails(tests) {
+  const path = join(resultsDir, 'browser.json')
+  if (!existsSync(path)) return
+  const byKey = new Map(tests.map((t) => [`${t.browser}|${t.path.split('/').pop()}|${t.name}`, t]))
+  const walk = (suite, titles) => {
+    for (const spec of suite.specs ?? []) {
+      for (const run of spec.tests) {
+        const name = [...titles, spec.title].join(' › ')
+        const test = byKey.get(`${run.projectName}|${spec.file.split('/').pop()}|${name}`)
+        if (test) Object.assign(test, { line: spec.line, retried: run.status === 'flaky' })
+      }
+    }
+    for (const child of suite.suites ?? []) walk(child, [...titles, child.title])
+  }
+  // the outermost suites are the files, their title is not part of the test name
+  for (const suite of JSON.parse(readFileSync(path, 'utf8')).suites) walk(suite, [])
+}
+
+function links(commit) {
+  const { GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: run, GITHUB_REF: ref = '' } = process.env
+  if (!repo) return {}
+  const base = `https://github.com/${repo}`
+  const [owner, name] = repo.split('/')
+  const pull = ref.match(/^refs\/pull\/(\d+)\//)
+  return {
+    run: run && `${base}/actions/runs/${run}`,
+    commit: `${base}/commit/${commit}`,
+    source: `${base}/blob/${commit}`,
+    issues: `${base}/issues`,
+    pullRequest: pull && `${base}/pull/${pull[1]}`,
+    dashboard: `https://${owner.toLowerCase()}.github.io/${name}/`,
+  }
+}
+
 function parseJunit(xml, suite) {
   // CDATA blocks hold console output and may contain text that looks like tags
   const safe = xml.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, text) => escapeXml(text))
@@ -78,11 +119,16 @@ function parseJunit(xml, suite) {
       suite,
       layer,
       group,
+      path: sourcePath(suite, file),
+      line: Number(attribute(attributes, 'line')) || 0,
       name,
       seconds: Number(attribute(attributes, 'time')) || 0,
       status: failure ? 'failed' : /<skipped\b/.test(body) ? 'skipped' : 'passed',
       message: failure
-        ? (unescapeXml(failure[3] ?? '').trim() || attribute(failure[2], 'message')).slice(0, 800)
+        ? (unescapeXml(failure[3] ?? '').trim() || attribute(failure[2], 'message'))
+            // Playwright repeats the test name in the first line
+            .replace(/^\[[^\]]+\] › .*\n\s*/, '')
+            .slice(0, 800)
         : '',
     })
   }
@@ -153,6 +199,7 @@ export function collect({ record }) {
   const suites = SUITES.map((suite) => {
     const path = join(resultsDir, `${suite.key}.xml`)
     const own = existsSync(path) ? parseJunit(readFileSync(path, 'utf8'), suite.key) : []
+    if (suite.key === 'browser') addBrowserDetails(own)
     const { seconds = 0, exitCode = 1 } = meta[suite.key] ?? {}
     // a suite without results or with a broken run must never look green
     if (own.length === 0 || (exitCode !== 0 && !own.some((t) => t.status === 'failed'))) {
@@ -178,7 +225,10 @@ export function collect({ record }) {
     commit: git('rev-parse --short HEAD'),
     dirty: git('status --porcelain --untracked-files=no') !== '',
     created: Date.now(),
+    environment: process.env.GITHUB_ACTIONS ? 'GitHub Actions' : 'local',
+    runNumber: process.env.GITHUB_RUN_NUMBER,
   }
+  info.links = links(git('rev-parse HEAD'))
 
   const history = existsSync(historyFile)
     ? readFileSync(historyFile, 'utf8')
@@ -207,8 +257,9 @@ export function collect({ record }) {
     }
   })
 
-  // flaky: passed and failed on the same committed state
+  // flaky: passed only on a retry, or passed and failed on the same committed state
   const flaky = tests.filter((t) => {
+    if (t.retried) return true
     const seen = new Set(
       history.filter((h) => h.commit === info.commit && !h.dirty).map((h) => h.results[t.id]),
     )
