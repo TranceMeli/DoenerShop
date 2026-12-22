@@ -1,5 +1,6 @@
 // The four pages of the dashboard.
 import { LAYERS, SUITES } from './data.mjs'
+import { columns, donut, legend, pyramid } from './charts.mjs'
 import { date, duration, esc, page, percent } from './layout.mjs'
 
 const COVERAGE_TARGET = 80
@@ -49,7 +50,19 @@ function dashboard(data) {
   const [level, text] = release(data)
   const axe = tests.filter((t) => /\baxe\b/i.test(t.name))
   const maxSeconds = Math.max(...suites.map((s) => s.seconds), 1)
-  const maxLayer = Math.max(...LAYERS.map((l) => tests.filter((t) => t.layer === l.key).length), 1)
+  const states = [
+    { label: 'passed', value: count('passed'), color: '--color-success' },
+    { label: 'failed', value: failures.length, color: '--color-primary' },
+    { label: 'skipped', value: count('skipped'), color: '--color-border-strong' },
+  ]
+  const layers = LAYERS.map((l) => ({
+    name: l.name,
+    count: tests.filter((t) => t.layer === l.key).length,
+  }))
+  const history = runs.slice(-12).map((r) => ({ ...r, label: date(r.time) }))
+  const rate = tests.length
+    ? Math.floor((count('passed') / (tests.length - count('skipped'))) * 100)
+    : 0
   const slowest = [...tests].sort((a, b) => b.seconds - a.seconds).slice(0, 8)
 
   const kpis = [
@@ -80,6 +93,32 @@ function dashboard(data) {
           : '<p>No failures in this run.</p>',
       ),
       '<div class="grid">',
+      card('Test results', donut(states, `${rate} %`, 'passed') + legend(states)),
+      card(
+        'Coverage',
+        coverage
+          ? `<div class="rings">${['statements', 'branches', 'functions', 'lines']
+              .map((k) => {
+                const value = coverage.total[k] ?? 0
+                return donut(
+                  [
+                    { label: 'covered', value, color: '--color-success' },
+                    {
+                      label: 'open',
+                      value: Number((100 - value).toFixed(1)),
+                      color: '--color-divider',
+                    },
+                  ],
+                  `${Math.round(value)} %`,
+                  k,
+                )
+              })
+              .join(
+                '',
+              )}</div><p class="hint">Frontend unit tests only, target ${COVERAGE_TARGET} %.</p>`
+          : '<p>No coverage data.</p>',
+      ),
+      card('Testing pyramid', pyramid(layers)),
       card(
         'Results by area',
         table(
@@ -91,48 +130,34 @@ function dashboard(data) {
         ),
       ),
       card(
-        'Testing pyramid',
-        LAYERS.map((l) => {
-          const n = tests.filter((t) => t.layer === l.key).length
-          return bar(l.name, n, maxLayer, n)
-        }).join(''),
-      ),
-      card(
         'Duration by suite',
         suites.map((s) => bar(s.name, s.seconds, maxSeconds, duration(s.seconds))).join(''),
       ),
       card(
         'Quality',
         [
-          coverage
-            ? ['statements', 'branches', 'functions', 'lines']
-                .map((k) =>
-                  bar(
-                    `Coverage ${k}`,
-                    coverage.total[k] ?? 0,
-                    100,
-                    percent(coverage.total[k]),
-                    coverage.total[k] < COVERAGE_TARGET,
-                  ),
-                )
-                .join('')
-            : '<p>No coverage data.</p>',
           `<p>Accessibility checks (axe): ${axe.filter((t) => t.status === 'passed').length} of ${axe.length} passed</p>`,
           `<p>npm audit: ${audit(data.audits.npm)}</p>`,
           `<p>composer audit: ${audit(data.audits.composer)}</p>`,
-          '<p class="hint">Coverage is measured for the frontend unit tests only. Passing axe checks do not prove accessibility conformity.</p>',
+          '<p class="hint">Passing axe checks do not prove accessibility conformity.</p>',
         ].join(''),
       ),
       card(
-        'Trend over the last runs',
-        runs.length < 2
+        'Tests per run',
+        history.length < 2
           ? '<p>The trend needs at least two runs.</p>'
-          : runs
-              .slice(-10)
-              .map((r) =>
-                bar(date(r.time), r.passed, r.total, `${r.passed} of ${r.total}`, r.failed > 0),
-              )
-              .join(''),
+          : columns(
+              history,
+              (r) => ({ total: r.total, failed: r.failed }),
+              String,
+              'Tests per run',
+            ) + '<p class="hint">Oldest run on the left. Failed tests are the red part on top.</p>',
+      ),
+      card(
+        'Duration per run',
+        history.length < 2
+          ? '<p>The trend needs at least two runs.</p>'
+          : columns(history, (r) => ({ total: r.seconds }), duration, 'Duration per run'),
       ),
       card(
         'Slowest tests',

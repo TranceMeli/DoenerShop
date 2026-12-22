@@ -90,7 +90,7 @@ function npmAudit() {
 
 function composerAudit() {
   try {
-    const report = JSON.parse(run('composer audit --format=json', join(root, 'backend')))
+    const report = JSON.parse(run('composer audit --locked --format=json', join(root, 'backend')))
     const found = Object.values(report.advisories).flatMap((list) => Object.values(list))
     const severe = found.filter((a) => ['critical', 'high'].includes(a.severity)).length
     return { total: found.length, severe }
@@ -125,16 +125,20 @@ function coverage() {
 export function collect({ record }) {
   const tests = []
   const missing = []
-  const metaFile = join(resultsDir, 'meta.json')
-  if (!existsSync(metaFile)) {
+  // one file per suite, so that parallel CI jobs can write their own
+  const meta = {}
+  for (const suite of SUITES) {
+    const file = join(resultsDir, `meta-${suite.key}.json`)
+    if (existsSync(file)) meta[suite.key] = JSON.parse(readFileSync(file, 'utf8'))
+  }
+  if (Object.keys(meta).length === 0) {
     console.error('No results in test-report/results. Run npm run test:report first.')
     process.exit(1)
   }
-  const meta = JSON.parse(readFileSync(metaFile, 'utf8'))
   const suites = SUITES.map((suite) => {
     const path = join(resultsDir, `${suite.key}.xml`)
     const own = existsSync(path) ? parseJunit(readFileSync(path, 'utf8'), suite.key) : []
-    const { seconds = 0, exitCode = 1 } = meta.suites[suite.key] ?? {}
+    const { seconds = 0, exitCode = 1 } = meta[suite.key] ?? {}
     // a suite without results or with a broken run must never look green
     if (own.length === 0 || (exitCode !== 0 && !own.some((t) => t.status === 'failed'))) {
       missing.push(suite.name)
@@ -151,7 +155,11 @@ export function collect({ record }) {
 
   const git = (command) => (run(`git ${command}`, root) ?? '').trim()
   const info = {
-    branch: git('rev-parse --abbrev-ref HEAD'),
+    // in CI the checkout of a pull request has no branch name
+    branch:
+      process.env.GITHUB_HEAD_REF ||
+      process.env.GITHUB_REF_NAME ||
+      git('rev-parse --abbrev-ref HEAD'),
     commit: git('rev-parse --short HEAD'),
     dirty: git('status --porcelain --untracked-files=no') !== '',
     created: Date.now(),

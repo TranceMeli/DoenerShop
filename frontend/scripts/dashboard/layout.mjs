@@ -61,6 +61,7 @@ h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacin
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-divider); vertical-align: top; }
+td:first-child { overflow-wrap: anywhere; }
 .num { text-align: right; white-space: nowrap; }
 pre { white-space: pre-wrap; font-size: 12px; background: var(--color-divider); padding: 8px; border-radius: 6px; margin: 6px 0 0; }
 .row { display: grid; grid-template-columns: 160px 1fr 90px; gap: 10px; align-items: center; margin: 6px 0; font-size: 13px; }
@@ -74,6 +75,14 @@ pre { white-space: pre-wrap; font-size: 12px; background: var(--color-divider); 
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .filter input, .filter select { height: 38px; border: 1.5px solid var(--color-border-strong); border-radius: 8px; padding: 0 10px; font: inherit; background: var(--color-bg); }
 .filter input { flex: 1; min-width: 180px; }
+.donut { display: block; width: 100%; max-width: 200px; margin: 0 auto; }
+svg text { text-anchor: middle; font-size: 11px; fill: var(--color-text); }
+svg text.big { font-size: 22px; font-weight: 700; }
+.rings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.rings .donut { max-width: 130px; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 13px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.pyramid { margin: 0 auto 6px; padding: 10px; border-radius: 6px; text-align: center; font-size: 13px; background: var(--color-surface); border: 1px solid var(--color-border-strong); }
 .hint { font-size: 12px; color: var(--color-text-muted); margin: 8px 0 0; }
 `
 

@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   backend:
     runs-on: ubuntu-latest
@@ -20,7 +23,12 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: composer cs
       - run: composer stan
-      - run: composer test
+      - run: node ../frontend/scripts/test-report.mjs backend
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-backend
+          path: test-report/
 
   frontend:
     runs-on: ubuntu-latest
@@ -37,8 +45,13 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
-      - run: npm test
+      - run: node scripts/test-report.mjs frontend
       - run: npm run build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-frontend
+          path: test-report/
 
   e2e:
     runs-on: ubuntu-latest
@@ -60,5 +73,57 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
-      - run: npm run test:e2e
+      - run: node scripts/test-report.mjs browser
         working-directory: frontend
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-browser
+          path: test-report/
+
+  # Builds the dashboard from all three jobs, also when one of them failed.
+  report:
+    needs: [backend, frontend, e2e]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: results-*
+          path: test-report
+          merge-multiple: true
+      # the history feeds the trend charts and is handed from run to run
+      - uses: actions/cache@v6
+        with:
+          path: test-report/history.jsonl
+          key: test-history-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: test-history-
+      - run: node scripts/test-dashboard.mjs --record
+        working-directory: frontend
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-dashboard
+          path: test-report/*.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && vars.PUBLISH_REPORT == 'true'
+        with:
+          path: test-report
+
+  # Off until the repository variable PUBLISH_REPORT is "true", a published page is public.
+  publish:
+    needs: report
+    if: ${{ !cancelled() && needs.report.result == 'success' && github.ref == 'refs/heads/main' && vars.PUBLISH_REPORT == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
