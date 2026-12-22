@@ -172,9 +172,9 @@ The GitHub Actions workflow runs on every push and pull request. Three jobs run 
 | frontend | lint, format check, Vitest with coverage, build |
 | e2e | Playwright and axe-core |
 | report | builds the dashboard and uploads it as the artifact `test-dashboard` |
-| publish | puts the dashboard on GitHub Pages, only when switched on |
+| publish | puts the dashboard of `main` on GitHub Pages |
 
-To see the dashboard of a run, download the artifact from the run page and open `index.html`. To publish it, set the source under **Settings, Pages** to GitHub Actions and add the repository variable `PUBLISH_REPORT` with the value `true` under **Settings, Secrets and variables, Actions**. The next run on `main` publishes it. A published page is public and contains test names, durations, coverage and failure messages.
+Every push to `main` publishes the dashboard at https://trancemeli.github.io/DoenerShop/. The page is public and contains test names, durations, coverage and failure messages. It needs the source under **Settings, Pages** set to GitHub Actions. For other runs, download the artifact from the run page and open `index.html`.
 
 ### What the tests cover
 

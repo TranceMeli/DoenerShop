@@ -108,24 +108,15 @@ jobs:
         with:
           name: test-dashboard
           path: test-report/*.html
-      # says why publishing runs or not, without printing the value of the variable
-      - name: Report the publishing setting
-        env:
-          SETTING: ${{ vars.PUBLISH_REPORT }}
-        run: |
-          if [ "$SETTING" = "true" ]; then state="on"
-          elif [ -z "$SETTING" ]; then state="off, the repository variable PUBLISH_REPORT is not set"
-          else state="off, PUBLISH_REPORT is set but is not exactly true"; fi
-          echo "::notice::Publishing is $state"
       - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main' && vars.PUBLISH_REPORT == 'true'
+        if: github.ref == 'refs/heads/main'
         with:
           path: test-report
 
-  # Off until the repository variable PUBLISH_REPORT is "true", a published page is public.
+  # The published dashboard is public. Only runs of main reach it.
   publish:
     needs: report
-    if: ${{ !cancelled() && needs.report.result == 'success' && github.ref == 'refs/heads/main' && vars.PUBLISH_REPORT == 'true' }}
+    if: ${{ !cancelled() && needs.report.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
