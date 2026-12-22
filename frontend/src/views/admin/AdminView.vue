@@ -160,7 +160,7 @@ function categoryPoints(c: AdminCategory, e: Event): void {
             />
           </label>
         </div>
-        <div class="overflow-x-auto">
+        <div class="relative overflow-x-auto">
           <table class="w-full min-w-[68rem] border-collapse text-left">
             <thead>
               <tr class="border-b-2 border-divider text-sm">
@@ -305,7 +305,11 @@ function categoryPoints(c: AdminCategory, e: Event): void {
       </div>
     </section>
 
-    <section v-if="tab === 'products' && admin.catalog" role="tabpanel" class="overflow-x-auto">
+    <section
+      v-if="tab === 'products' && admin.catalog"
+      role="tabpanel"
+      class="relative overflow-x-auto"
+    >
       <table class="w-full min-w-[60rem] border-collapse text-left">
         <thead>
           <tr class="border-b-2 border-divider text-sm">
