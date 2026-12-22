@@ -162,6 +162,8 @@ This runs the backend, frontend and browser tests and writes four pages to `test
 
 ![Test dashboard](docs/screenshots/test-dashboard.png)
 
+The browser tests run in Chromium, Firefox and WebKit at the kiosk size and once more at a phone size. Before the first local run, install the browsers with `npx playwright install chromium firefox webkit` in `frontend`.
+
 ### Pipeline
 
 The GitHub Actions workflow runs on every push and pull request. Three jobs run in parallel and a fourth one builds the dashboard from their results, also when a test failed.
@@ -170,7 +172,7 @@ The GitHub Actions workflow runs on every push and pull request. Three jobs run 
 | --- | --- |
 | backend | code style, static analysis, PHPUnit |
 | frontend | lint, format check, Vitest with coverage, build |
-| e2e | Playwright and axe-core |
+| e2e | Playwright and axe-core in Chromium, Firefox, WebKit and a phone size |
 | report | builds the dashboard and uploads it as the artifact `test-dashboard` |
 | publish | puts the dashboard of `main` on GitHub Pages |
 

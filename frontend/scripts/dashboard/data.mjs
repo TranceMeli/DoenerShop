@@ -15,6 +15,13 @@ export const SUITES = [
   { key: 'frontend', name: 'Frontend (Vitest)' },
   { key: 'browser', name: 'Browser (Playwright)' },
 ]
+// the Playwright projects, in the order they are shown
+export const BROWSERS = [
+  { key: 'chromium', name: 'Chromium' },
+  { key: 'firefox', name: 'Firefox' },
+  { key: 'webkit', name: 'WebKit' },
+  { key: 'phone', name: 'Phone (Chromium)' },
+]
 export const LAYERS = [
   { key: 'e2e', name: 'End to end' },
   { key: 'integration', name: 'Integration' },
@@ -42,34 +49,41 @@ function parseJunit(xml, suite) {
   // CDATA blocks hold console output and may contain text that looks like tags
   const safe = xml.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, text) => escapeXml(text))
   const tests = []
-  for (const [, attributes, body = ''] of safe.matchAll(
-    /<testcase\b([^>]*?)(?:\/>|>([\s\S]*?)<\/testcase>)/g,
+  // Playwright writes one testsuite per file and project, the project is its hostname
+  for (const [, suiteAttributes, suiteBody] of safe.matchAll(
+    /<testsuite\b([^>]*)>([\s\S]*?)<\/testsuite>/g,
   )) {
-    const file = (attribute(attributes, 'file') || attribute(attributes, 'classname')).replace(
-      /\\/g,
-      '/',
-    )
-    const name = attribute(attributes, 'name')
-    const failure = body.match(/<(failure|error)\b([^>]*?)(?:\/>|>([\s\S]*?)<\/\1>)/)
-    const group = file
-      .split('/')
-      .pop()
-      .replace(/\.(php|spec\.ts)$/, '')
-    let layer = 'unit'
-    if (suite === 'browser') layer = 'e2e'
-    else if (suite === 'backend' && /Functional/.test(file)) layer = 'integration'
-    tests.push({
-      id: `${suite}|${group}|${name}`,
-      suite,
-      layer,
-      group,
-      name,
-      seconds: Number(attribute(attributes, 'time')) || 0,
-      status: failure ? 'failed' : /<skipped\b/.test(body) ? 'skipped' : 'passed',
-      message: failure
-        ? (unescapeXml(failure[3] ?? '').trim() || attribute(failure[2], 'message')).slice(0, 800)
-        : '',
-    })
+    const browser = suite === 'browser' ? attribute(suiteAttributes, 'hostname') : ''
+    for (const [, attributes, body = ''] of suiteBody.matchAll(
+      /<testcase\b([^>]*?)(?:\/>|>([\s\S]*?)<\/testcase>)/g,
+    )) {
+      const file = (attribute(attributes, 'file') || attribute(attributes, 'classname')).replace(
+        /\\/g,
+        '/',
+      )
+      const name = attribute(attributes, 'name')
+      const failure = body.match(/<(failure|error)\b([^>]*?)(?:\/>|>([\s\S]*?)<\/\1>)/)
+      const group = file
+        .split('/')
+        .pop()
+        .replace(/\.(php|spec\.ts)$/, '')
+      let layer = 'unit'
+      if (suite === 'browser') layer = 'e2e'
+      else if (suite === 'backend' && /Functional/.test(file)) layer = 'integration'
+      tests.push({
+        id: [suite, browser, group, name].filter(Boolean).join('|'),
+        browser,
+        suite,
+        layer,
+        group,
+        name,
+        seconds: Number(attribute(attributes, 'time')) || 0,
+        status: failure ? 'failed' : /<skipped\b/.test(body) ? 'skipped' : 'passed',
+        message: failure
+          ? (unescapeXml(failure[3] ?? '').trim() || attribute(failure[2], 'message')).slice(0, 800)
+          : '',
+      })
+    }
   }
   return tests
 }
