@@ -40,7 +40,7 @@ export function pyramid(layers) {
 }
 
 const WIDTH = 360
-const LEFT = 40
+const LEFT = 56
 const BASE = 112
 const anchor = (x) => (x > WIDTH - 45 ? 'end' : x < LEFT + 30 ? 'start' : 'middle')
 const frame = (max, format) =>
@@ -55,7 +55,7 @@ const labelled = (runs, i) => runs.length <= 5 || i === runs.length - 1
 const dates = (runs, x) =>
   runs
     .map((r, i) =>
-      (runs.length - 1 - i) % Math.ceil(runs.length / 4) === 0
+      (runs.length - 1 - i) % Math.ceil(runs.length / 3) === 0
         ? `<text x="${x(i)}" y="128" style="text-anchor:${anchor(x(i))}">${esc(r.label)}</text>`
         : '',
     )
