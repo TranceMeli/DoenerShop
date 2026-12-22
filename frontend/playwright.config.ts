@@ -5,6 +5,13 @@ import { defineConfig, devices } from '@playwright/test'
  * demo fixtures) and their own Vite server on port 5274, so the development data stays untouched.
  */
 const kiosk = { width: 800, height: 1280 }
+// Firefox and WebKit need their own browser downloads, so they run in CI (or with CI=true)
+const otherBrowsers = process.env.CI
+  ? [
+      { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: kiosk } },
+      { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: kiosk } },
+    ]
+  : []
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -15,8 +22,7 @@ export default defineConfig({
   // the kiosk is a portrait screen, the phone project checks that narrow screens work as well
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: kiosk } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: kiosk } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: kiosk } },
+    ...otherBrowsers,
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
   webServer: [

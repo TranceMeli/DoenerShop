@@ -162,7 +162,7 @@ This runs the backend, frontend and browser tests and writes four pages to `test
 
 ![Test dashboard](docs/screenshots/test-dashboard.png)
 
-The browser tests run in Chromium, Firefox and WebKit at the kiosk size and once more at a phone size. Before the first local run, install the browsers with `npx playwright install chromium firefox webkit` in `frontend`.
+The browser tests run in Chromium at the kiosk size and at a phone size. In CI they also run in Firefox and WebKit. To include those two locally, install them with `npx playwright install firefox webkit` in `frontend` and set the environment variable `CI` to `true`.
 
 ### Pipeline
 
